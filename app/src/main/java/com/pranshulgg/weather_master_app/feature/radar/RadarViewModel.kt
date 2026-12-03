@@ -50,8 +50,9 @@ class RadarViewModel @Inject constructor(
     private var lastFetchMilli = 0L // SystemClock.elapsedRealtime()
 
     // Only someone who uses the radar has it fetched (and the page prepared) in the background,
-    // so the free radar server isn't asked for anything on behalf of those who never open it
-    var hasOpenedRadar = PreferencesHelper.getBool(KEY_HAS_OPENED_RADAR) ?: false
+    // so the free radar server isn't asked for anything on behalf of those who never open it.
+    // Compose state, so the radar page starts refreshing as soon as it is first opened
+    var hasOpenedRadar by mutableStateOf(PreferencesHelper.getBool(KEY_HAS_OPENED_RADAR) ?: false)
         private set
     private var fetchJob: Job? = null
 
