@@ -16,6 +16,7 @@ import com.pranshulgg.weather_master_app.core.network.sources.weather.bmkg.BmkgA
 import com.pranshulgg.weather_master_app.core.network.sources.weather.china.ChinaApi
 import com.pranshulgg.weather_master_app.core.network.sources.weather.cwa.CwaApi
 import com.pranshulgg.weather_master_app.core.network.sources.weather.jma.JmaApi
+import com.pranshulgg.weather_master_app.core.network.sources.weather.hko.HkoApi
 import com.pranshulgg.weather_master_app.core.network.sources.weather.dwd.DwdApi
 import com.pranshulgg.weather_master_app.core.network.sources.weather.eccc.EcccApi
 import com.pranshulgg.weather_master_app.core.network.sources.weather.fmi.FmiApi
@@ -168,6 +169,10 @@ object ApiModule {
     @Provides
     @Singleton
     fun provideJmaApi(): JmaApi = JmaApi.create()
+
+    @Provides
+    @Singleton
+    fun provideHkoApi(): HkoApi = HkoApi.create()
 
     @Provides
     @Singleton
