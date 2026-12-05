@@ -29,6 +29,8 @@ import com.pranshulgg.weather_master_app.core.network.sources.weather.inmet.Inme
 import com.pranshulgg.weather_master_app.core.network.sources.weather.inmet.InmetRepository
 import com.pranshulgg.weather_master_app.core.network.sources.weather.jma.JmaApi
 import com.pranshulgg.weather_master_app.core.network.sources.weather.jma.JmaRepository
+import com.pranshulgg.weather_master_app.core.network.sources.weather.hko.HkoApi
+import com.pranshulgg.weather_master_app.core.network.sources.weather.hko.HkoRepository
 import com.pranshulgg.weather_master_app.core.network.sources.weather.ipma.IpmaApi
 import com.pranshulgg.weather_master_app.core.network.sources.weather.ipma.IpmaRepository
 import com.pranshulgg.weather_master_app.core.network.sources.weather.kmi.KmiApi
@@ -268,6 +270,15 @@ object WeatherRepositoryModule {
         locationKeysDao: LocationKeysDao,
         alertsDao: AlertsDao
     ): JmaRepository = JmaRepository(dao, weatherDao, api, locationKeysDao, alertsDao)
+
+    @Provides
+    @Singleton
+    fun provideHkoRepository(
+        dao: WeatherContextDao,
+        weatherDao: WeatherDao,
+        api: HkoApi,
+        alertsDao: AlertsDao
+    ): HkoRepository = HkoRepository(dao, weatherDao, api, alertsDao)
 
     @Provides
     @Singleton
