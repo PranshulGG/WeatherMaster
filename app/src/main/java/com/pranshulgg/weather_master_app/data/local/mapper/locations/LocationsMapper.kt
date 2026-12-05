@@ -6,6 +6,7 @@ import com.pranshulgg.weather_master_app.core.network.sources.search.geonames.js
 import com.pranshulgg.weather_master_app.core.network.sources.search.openmeteo.json.OpenMeteoSearchJson
 import com.pranshulgg.weather_master_app.core.utils.ids.UuidGenerator
 import com.pranshulgg.weather_master_app.data.local.entity.location.WeatherLocationEntity
+import java.util.Locale
 
 fun OpenMeteoSearchJson.toDomain(): List<Location> {
 
@@ -13,18 +14,27 @@ fun OpenMeteoSearchJson.toDomain(): List<Location> {
         return emptyList()
     }
 
-    val filtered = results.filter { it.country != null }
+    // Open-Meteo leaves "country" out for some territories (Hong Kong, Macao, Puerto Rico,
+    // Gibraltar, ...) even though country_code is there - fall back to the name for that code
+    // rather than dropping the result.
+    val filtered = results.mapNotNull { result ->
+        val country = result.country
+            ?: Locale("", result.countryCode.orEmpty()).getDisplayCountry(Locale.ENGLISH)
+                .takeIf { it.isNotBlank() && it != result.countryCode }
+        country?.let { result to it }
+    }
 
     return List(filtered.size) {
+        val (result, country) = filtered[it]
         Location(
             id = UuidGenerator.generateId(),
-            name = filtered[it].name,
-            latitude = filtered[it].latitude,
-            longitude = filtered[it].longitude,
-            country = filtered[it].country!!,
-            timezone = filtered[it].timezone,
-            countryCode = filtered[it].countryCode,
-            state = filtered[it].state ?: filtered[it].state2 ?: "",
+            name = result.name,
+            latitude = result.latitude,
+            longitude = result.longitude,
+            country = country,
+            timezone = result.timezone,
+            countryCode = result.countryCode,
+            state = result.state ?: result.state2 ?: "",
             isDefault = false
         )
     }
