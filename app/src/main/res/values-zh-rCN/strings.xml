@@ -338,7 +338,7 @@
     <string name="confirm_delete_location">删除位置</string>
     <string name="alert_delete_location_secondary">确定要删除此位置吗？</string>
     <string name="weather_alerts">天气预警</string>
-    <string name="forecast_notifications">Forecast notifications</string>
+    <string name="forecast_notifications">天气预报通知</string>
     <string name="dew_point_scale_dry_comfortable">干爽且舒适</string>
     <string name="dew_point_scale_comfortable">舒适</string>
     <string name="dew_point_scale_sticky">闷热</string>
@@ -441,7 +441,7 @@
     <string name="weather_refresh_delay_fixed">请在 15 分钟后再刷新</string>
     <string name="country_turkey">土耳其</string>
     <string name="country_belgium">比利时</string>
-    <string name="notifications_setting_alert_notifications">Alert notifications</string>
-    <string name="notifications_setting_alert_notifications_secondary">Show notifications for weather warnings when available</string>
+    <string name="notifications_setting_alert_notifications">预警通知</string>
+    <string name="notifications_setting_alert_notifications_secondary">在可用时显示气象预警通知</string>
 </resources>
 <!--<string name=""></string>-->
