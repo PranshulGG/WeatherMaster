@@ -49,6 +49,7 @@ fun ChangelogContent(hideSheet: () -> Unit) {
                 ChangelogText("Re-post ongoing weather notification immediately when dismissed by @reveler-hub")
                 ChangelogText("Fixed crash when no default location is found")
                 ChangelogText("Fixed crashes caused by null weather on the notification screen")
+                ChangelogText("Fix MGM failing for locations without an hourly forecast station #1263 by @reveler-hub")
             }
             ChangelogBox {
                 ChangelogHeader("Improvements")
