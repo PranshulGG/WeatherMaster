@@ -57,6 +57,7 @@ fun ChangelogContent(hideSheet: () -> Unit) {
                 ChangelogText("Split forecast notifications into their own channel #1242 by @reveler-hub")
                 ChangelogText("Predictive back gesture support on android 13–15 by  @reveler-hub")
                 ChangelogText("Alerts are sent only once instead of being duplicated #1215")
+                ChangelogText("Add SET_ALARM permission so widget clock opens Samsung Clock #1266 by @apopovsky")
             }
         }
 
