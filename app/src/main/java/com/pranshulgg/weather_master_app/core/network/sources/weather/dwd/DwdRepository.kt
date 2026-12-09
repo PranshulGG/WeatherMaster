@@ -1,16 +1,24 @@
 package com.pranshulgg.weather_master_app.core.network.sources.weather.dwd
 
+import com.pranshulgg.weather_master_app.core.model.domain.AppException
+import com.pranshulgg.weather_master_app.core.model.domain.alerts.Alert
 import com.pranshulgg.weather_master_app.core.model.domain.location.Location
 import com.pranshulgg.weather_master_app.core.model.domain.weather.Weather
 import com.pranshulgg.weather_master_app.core.model.sources.Source
 import com.pranshulgg.weather_master_app.core.model.weather.FinishedWeatherResult
 import com.pranshulgg.weather_master_app.core.model.weather.WeatherDataPack
+import com.pranshulgg.weather_master_app.core.model.weather.alerts.AlertsDataPack
+import com.pranshulgg.weather_master_app.core.model.weather.alerts.FinishedAlertsResult
 import com.pranshulgg.weather_master_app.core.network.calls.safeApiCall
 import com.pranshulgg.weather_master_app.core.network.sources.weather.dwd.json.bundle.DwdWeatherJsonBundle
 import com.pranshulgg.weather_master_app.core.utils.formatters.safeZoneId
+import com.pranshulgg.weather_master_app.core.utils.locale.getCurrentAppLocale
+import com.pranshulgg.weather_master_app.data.local.dao.alerts.AlertsDao
 import com.pranshulgg.weather_master_app.data.local.dao.weather.WeatherContextDao
 import com.pranshulgg.weather_master_app.data.local.dao.weather.WeatherDao
+import com.pranshulgg.weather_master_app.data.local.mapper.weather.sources.dwd.alerts.toDomain
 import com.pranshulgg.weather_master_app.data.local.mapper.weather.sources.dwd.toDomain
+import com.pranshulgg.weather_master_app.data.repository.alerts.AlertCacheModel
 import com.pranshulgg.weather_master_app.data.repository.capability.AirQualityCapability
 import com.pranshulgg.weather_master_app.data.repository.capability.AlertCapability
 import com.pranshulgg.weather_master_app.data.repository.capability.WeatherCapability
@@ -22,11 +30,12 @@ import javax.inject.Inject
 class DwdRepository @Inject constructor(
     val dao: WeatherContextDao,
     val weatherDao: WeatherDao,
-    val api: DwdApi
+    val api: DwdApi,
+    val alertsDao: AlertsDao
 ) : BaseRepository() {
 
     override val weatherSource = Source.DWD
-    override val alertSource = Source.NONE
+    override val alertSource = Source.DWD
     override val airQualitySource = Source.NONE
 
     override fun weatherCapability(): WeatherCapability? {
@@ -79,7 +88,38 @@ class DwdRepository @Inject constructor(
     }
 
     override fun airQualityCapability(): AirQualityCapability? = null
-    override fun alertCapability(): AlertCapability? = null
+    override fun alertCapability(): AlertCapability {
+        return object : AlertCapability {
+            override suspend fun fetchAndProcess(
+                location: Location,
+                isManualRefresh: Boolean,
+                isForceRefresh: Boolean,
+                alertCacheModel: AlertCacheModel
+            ): AlertsDataPack {
+                val result = safeApiCall {
+                    api.fetchAlerts(location.latitude, location.longitude)
+                }
+
+                // Bright Sky answers 404 for places outside Germany, where DWD has no warnings
+                if (result.exceptionOrNull() is AppException.NotFound) {
+                    return AlertsDataPack(alerts = emptyList(), location)
+                }
+
+                val domain = result.getOrThrow()
+                    .toDomain(location.id, getCurrentAppLocale().language)
+
+                return AlertsDataPack(alerts = domain, location)
+            }
+
+            override suspend fun saveToDb(data: AlertsDataPack, alertCacheModel: AlertCacheModel) {
+                useGenericSaveImplementationForAlerts(data, alertsDao, dao)
+            }
+
+            override fun finishedResult(data: List<Alert>): FinishedAlertsResult {
+                return FinishedAlertsResult(alerts = data)
+            }
+        }
+    }
 
 }
 

@@ -112,8 +112,9 @@ object WeatherRepositoryModule {
     fun provideDwdRepository(
         dao: WeatherContextDao,
         api: DwdApi,
-        weatherDao: WeatherDao
-    ): DwdRepository = DwdRepository(dao, weatherDao, api)
+        weatherDao: WeatherDao,
+        alertsDao: AlertsDao
+    ): DwdRepository = DwdRepository(dao, weatherDao, api, alertsDao)
 
     @Provides
     @Singleton
