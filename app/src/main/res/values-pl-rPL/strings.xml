@@ -59,7 +59,7 @@
     <string name="weather_thunderstorm">Burza</string>
     <string name="weather_very_hot">Bardzo gorąco</string>
     <string name="weather_very_cold">Bardzo zimno</string>
-    <string name="weather_haze">Zamglenia</string>
+    <string name="weather_haze">Mgła</string>
     <string name="weather_rain">Deszczowo</string>
     <string name="weather_no_condition">Nie znaleziono warunku</string>
     <string name="weather_uv_low">Niski</string>
@@ -385,7 +385,7 @@ W ciągu dnia spodziewane są opady śniegu około %1$s z prawdopodobieństwem %
     <string name="settings_widget_weather_background_secondary">Zmiana koloru tła widżetu w zależności od bieżących warunków pogodowych</string>
     <string name="settings_widget_text_color">Kolor tekstu widżetu</string>
     <string name="settings_widget_font_size">Rozmiar czcionki</string>
-    <string name="settings_widget_daily_forecast_count">Dzienna prognozowana liczba</string>
+    <string name="settings_widget_daily_forecast_count">Ilość dni</string>
     <string name="settings_widget_hourly_forecast_count">Godzinowa prognozowana liczba</string>
     <string name="settings_widget_icon_size">Rozmiar ikony</string>
     <string name="action_create_widget">Utwórz widżet</string>
@@ -417,7 +417,7 @@ W ciągu dnia spodziewane są opady śniegu około %1$s z prawdopodobieństwem %
     <string name="widget_weather_today_max_uv_at">Około %1$s</string>
     <string name="country_united_kingdom">Wielka Brytania</string>
     <string name="region_europe">Europa</string>
-    <string name="settings_api_key_config">Koordynacja kluczy API</string>
+    <string name="settings_api_key_config">Konfiguracja kluczy API</string>
     <string name="source_regional_global">Regionalnie z zasięgiem globalnym</string>
     <string name="error_no_api_key">Nie znaleziono klucza API. Dodaj swój klucz API w ustawieniach</string>
     <string name="error_api_key_rejected">Twój klucz API został odrzucony. Możliwe, że jest nieprawidłowy lub wygasł — sprawdź to w ustawieniach klucza API.</string>
