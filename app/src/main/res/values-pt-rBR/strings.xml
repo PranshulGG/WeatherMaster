@@ -341,7 +341,7 @@
     <string name="confirm_delete_location">Excluir Local</string>
     <string name="alert_delete_location_secondary">Tem certeza que deseja excluir este local?</string>
     <string name="weather_alerts">Alertas</string>
-    <string name="forecast_notifications">Forecast notifications</string>
+    <string name="forecast_notifications">Notificações de previsão</string>
     <string name="dew_point_scale_dry_comfortable">Seco e confortável</string>
     <string name="dew_point_scale_comfortable">Confortável</string>
     <string name="dew_point_scale_sticky">Pegajoso</string>
@@ -444,7 +444,7 @@
     <string name="weather_refresh_delay_fixed">Por favor, aguarde 15 minutos antes de recarregar</string>
     <string name="country_turkey">Turquía</string>
     <string name="country_belgium">Bélgica</string>
-    <string name="notifications_setting_alert_notifications">Alert notifications</string>
-    <string name="notifications_setting_alert_notifications_secondary">Show notifications for weather warnings when available</string>
+    <string name="notifications_setting_alert_notifications">Notificações de alerta</string>
+    <string name="notifications_setting_alert_notifications_secondary">Exibir notificações de alertas meteorológicos quando disponíveis</string>
 </resources>
 <!--<string name=""></string>-->
