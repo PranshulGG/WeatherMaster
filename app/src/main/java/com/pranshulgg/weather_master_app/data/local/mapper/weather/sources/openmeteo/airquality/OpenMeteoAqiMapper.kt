@@ -24,7 +24,7 @@ fun OpenMeteoAqiDto.toDomain(): AirQuality =
                 pm10 = hourly.pm10[it],
                 pm25 = hourly.pm25[it],
                 carbonMonoxide = hourly.carbonMonoxide[it],
-                nitrogenDioxide = hourly.carbonMonoxide[it],
+                nitrogenDioxide = hourly.nitrogenDioxide[it],
                 sulphurDioxide = hourly.sulphurDioxide[it],
                 ozone = hourly.ozone[it]
             )
