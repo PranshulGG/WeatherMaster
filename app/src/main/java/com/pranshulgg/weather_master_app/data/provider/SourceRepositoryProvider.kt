@@ -19,6 +19,7 @@ import com.pranshulgg.weather_master_app.core.network.sources.weather.imd.ImdRep
 import com.pranshulgg.weather_master_app.core.network.sources.weather.inmet.InmetRepository
 import com.pranshulgg.weather_master_app.core.network.sources.weather.ipma.IpmaRepository
 import com.pranshulgg.weather_master_app.core.network.sources.weather.jma.JmaRepository
+import com.pranshulgg.weather_master_app.core.network.sources.weather.hko.HkoRepository
 import com.pranshulgg.weather_master_app.core.network.sources.weather.kmi.KmiRepository
 import com.pranshulgg.weather_master_app.core.network.sources.weather.meteoam.MeteoamRepository
 import com.pranshulgg.weather_master_app.core.network.sources.weather.meteofrance.MeteoFranceRepository
@@ -57,6 +58,7 @@ class SourceRepositoryProvider @Inject constructor(
     private val pirateWeatherRepository: PirateWeatherRepository,
     private val cwaRepository: CwaRepository,
     private val jmaRepository: JmaRepository,
+    private val hkoRepository: HkoRepository,
     private val inmetRepository: InmetRepository,
     private val openWeatherRepository: OpenWeatherRepository,
     private val mgmRepository: MgmRepository,
@@ -94,6 +96,7 @@ class SourceRepositoryProvider @Inject constructor(
         pirateWeatherRepository,
         cwaRepository,
         jmaRepository,
+        hkoRepository,
         inmetRepository,
         alertsWeatherApiRepository,
         wmoSevereWeatherRepository,

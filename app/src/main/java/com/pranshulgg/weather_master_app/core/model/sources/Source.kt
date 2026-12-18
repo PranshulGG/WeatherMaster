@@ -195,6 +195,13 @@ enum class Source(
         countryNameRes = R.string.country_japan,
         capabilities = setOf(Capability.WEATHER, Capability.ALERTS)
     ),
+    HKO(
+        displayName = "HKO",
+        fullName = "Hong Kong Observatory",
+        displayLink = "https://www.hko.gov.hk/en/abouthko/opendata_intro.htm",
+        countryNameRes = R.string.country_hong_kong,
+        capabilities = setOf(Capability.WEATHER, Capability.ALERTS)
+    ),
     INMET(
         displayName = "INMET",
         fullName = "Instituto Nacional de Meteorologia",
@@ -246,6 +253,7 @@ enum class Source(
             IMD -> false
             CWA -> false
             JMA -> false
+            HKO -> false
             INMET -> false
             else -> true
         }
@@ -274,6 +282,7 @@ private val sourcesByCountry = buildMap {
     put("IN", listOf(Source.IMD))
     put("TW", listOf(Source.CWA, Source.MOENV))
     put("JP", listOf(Source.JMA))
+    put("HK", listOf(Source.HKO))
     put("BR", listOf(Source.INMET))
     put("TR", listOf(Source.MGM))
     put("BE", listOf(Source.KMI))
