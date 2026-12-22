@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.graphics.toColorInt
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.rememberNavController
 import com.pranshulgg.weather_master_app.core.prefs.AppPrefs
 import com.pranshulgg.weather_master_app.core.prefs.LocalAppPrefs
@@ -19,12 +20,15 @@ import com.pranshulgg.weather_master_app.core.ui.snackbar.LocalSnackbarHostState
 import com.pranshulgg.weather_master_app.core.ui.snackbar.SnackbarManager
 import com.pranshulgg.weather_master_app.core.ui.theme.WeatherMasterTheme
 import com.pranshulgg.weather_master_app.core.ui.theme.isThemeDark
+import com.pranshulgg.weather_master_app.feature.shared.WeatherViewModel
 import kotlinx.coroutines.flow.collectLatest
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun WeatherMasterApp() {
+fun WeatherMasterApp(
+    weatherViewModel: WeatherViewModel = hiltViewModel()
+) {
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
@@ -64,7 +68,8 @@ fun WeatherMasterApp() {
 
             AppNavHost(
                 navController,
-                snackbarHostState
+                snackbarHostState,
+                weatherViewModel
             )
 
         }

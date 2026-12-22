@@ -13,10 +13,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -59,6 +57,7 @@ import com.pranshulgg.weather_master_app.feature.shared.WeatherViewModel
 fun AppNavHost(
     navController: NavHostController,
     snackbarHostState: SnackbarHostState,
+    weatherViewModel: WeatherViewModel,
 ) {
 
     Box(
@@ -79,12 +78,7 @@ fun AppNavHost(
             ) {
                 composable(
                     NavRoutes.MAIN
-                ) { backStackEntry ->
-
-                    val rootEntry = remember(backStackEntry) {
-                        navController.getBackStackEntry("root")
-                    }
-                    val weatherViewModel: WeatherViewModel = hiltViewModel(rootEntry)
+                ) {
                     MainScreen(navController, weatherViewModel)
                 }
                 composable(

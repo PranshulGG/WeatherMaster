@@ -10,12 +10,9 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -55,13 +52,12 @@ fun DailyScreen(
 
 
 
-    if (weatherStore.weather == null) return
+    val weather = weatherStore.weather ?: return
+    val activeLocation = locationStore.activeLocation ?: return
+    if (weather.daily.isEmpty()) return
 
-    var selectedDaily by remember { mutableStateOf(weatherStore.weather.daily[index]) }
-
-    LaunchedEffect(selectedIndex) {
-        selectedDaily = weatherStore.weather.daily[selectedIndex]
-    }
+    val safeIndex = selectedIndex.coerceIn(0, weather.daily.lastIndex)
+    val selectedDaily = weather.daily[safeIndex]
 
 
 
@@ -78,16 +74,16 @@ fun DailyScreen(
                     .padding(top = paddingValues.calculateTopPadding())
         ) {
             DailyDaysHeader(
-                weatherStore.weather,
+                weather,
                 unitsStore.units,
                 onSelect = { selectedIndex = it },
-                selectedIndex
+                safeIndex
             )
 
 
             DailyForecastHeroHeader(
                 selectedDaily,
-                locationStore.activeLocation!!,
+                activeLocation,
                 unitsStore.units,
                 prefs
             )
@@ -98,19 +94,19 @@ fun DailyScreen(
             ) {
                 if (isShowSummary) {
                     SummaryCard(
-                        weatherStore.weather, context = context,
-                        dailyIndex = selectedIndex,
+                        weather, context = context,
+                        dailyIndex = safeIndex,
                         units = unitsStore.units,
                     )
                 }
                 HourlyCard(
-                    weatherStore.weather,
+                    weather,
                     unitsStore.units,
-                    if (selectedIndex != 0) selectedDaily.time else null,
+                    if (safeIndex != 0) selectedDaily.time else null,
                     isDaily = true
                 )
                 WeatherBlocks(
-                    weather = weatherStore.weather,
+                    weather = weather,
                     airQuality = null,
                     units = unitsStore.units,
                     context = context,
@@ -119,7 +115,7 @@ fun DailyScreen(
                         viewModel.saveBlocks(it)
                     },
                     isDaily = true,
-                    dailyIndex = selectedIndex,
+                    dailyIndex = safeIndex,
                     navController = navController
                 )
 
