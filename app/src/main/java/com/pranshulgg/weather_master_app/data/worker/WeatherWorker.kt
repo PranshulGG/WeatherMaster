@@ -132,7 +132,8 @@ class WeatherWorker @AssistedInject constructor(
                 for (alert in newAlerts) {
                     alertNotification.show(
                         alert,
-                        AlertNotificationIdHelper.getNextId()
+                        AlertNotificationIdHelper.idFor(fingerprintForAlert(alert)),
+                        AlertNotificationIdHelper.ALERT_TAG
                     )
                 }
 
