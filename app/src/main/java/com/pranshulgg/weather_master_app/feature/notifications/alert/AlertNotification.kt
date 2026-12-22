@@ -24,12 +24,23 @@ import java.util.concurrent.atomic.AtomicInteger
 object AlertNotificationIdHelper {
     val nextId = AtomicInteger(999)
     fun getNextId() = nextId.getAndIncrement()
+
+    // Tag for alert notifications posted with a stable per-alert ID,
+    // so they can't clash with the app's other (untagged) notification IDs
+    const val ALERT_TAG = "weather_alert"
+
+    // Identifies an alert across refreshes; also used to remember which alerts were already notified
+    fun fingerprintFor(alert: Alert): String =
+        "${alert.event}_${alert.effective}_${alert.expires}_${alert.description}"
+
+    // Same alert -> same ID, so a re-sent alert replaces its old notification
+    fun idFor(alert: Alert) = fingerprintFor(alert).hashCode()
 }
 
 
 class AlertNotification(private val context: Context) {
 
-    fun show(alert: Alert, id: Int) {
+    fun show(alert: Alert, id: Int, tag: String? = null) {
 
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -62,11 +73,11 @@ class AlertNotification(private val context: Context) {
         if (context.isNotificationPermissionGranted()) {
             NotificationManagerCompat
                 .from(context)
-                .notify(id, notification)
+                .notify(tag, id, notification)
         } else {
             NotificationManagerCompat
                 .from(context)
-                .notify(id, notification)
+                .notify(tag, id, notification)
         }
     }
 
