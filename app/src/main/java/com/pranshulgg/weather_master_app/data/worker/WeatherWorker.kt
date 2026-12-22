@@ -132,7 +132,7 @@ class WeatherWorker @AssistedInject constructor(
                 for (alert in newAlerts) {
                     alertNotification.show(
                         alert,
-                        AlertNotificationIdHelper.idFor(fingerprintForAlert(alert)),
+                        AlertNotificationIdHelper.idFor(alert),
                         AlertNotificationIdHelper.ALERT_TAG
                     )
                 }
@@ -175,6 +175,5 @@ class WeatherWorker @AssistedInject constructor(
 
 
 // This is to prevent duplicate alerts
-private fun fingerprintForAlert(alert: Alert): String {
-    return "${alert.event}_${alert.effective}_${alert.expires}_${alert.description}"
-}
+private fun fingerprintForAlert(alert: Alert): String =
+    AlertNotificationIdHelper.fingerprintFor(alert)

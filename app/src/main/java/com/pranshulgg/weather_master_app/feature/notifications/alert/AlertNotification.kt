@@ -29,8 +29,12 @@ object AlertNotificationIdHelper {
     // so they can't clash with the app's other (untagged) notification IDs
     const val ALERT_TAG = "weather_alert"
 
+    // Identifies an alert across refreshes; also used to remember which alerts were already notified
+    fun fingerprintFor(alert: Alert): String =
+        "${alert.event}_${alert.effective}_${alert.expires}_${alert.description}"
+
     // Same alert -> same ID, so a re-sent alert replaces its old notification
-    fun idFor(fingerprint: String) = fingerprint.hashCode()
+    fun idFor(alert: Alert) = fingerprintFor(alert).hashCode()
 }
 
 

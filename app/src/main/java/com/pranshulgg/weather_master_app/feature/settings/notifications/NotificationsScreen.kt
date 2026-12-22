@@ -224,7 +224,8 @@ fun NotificationsScreen(navController: NavController) {
                                 for (alert in uiState.alerts) {
                                     alertNotification.show(
                                         alert,
-                                        AlertNotificationIdHelper.getNextId()
+                                        AlertNotificationIdHelper.idFor(alert),
+                                        AlertNotificationIdHelper.ALERT_TAG
                                     )
                                 }
                             }
