@@ -315,8 +315,8 @@
     <string name="gadgetbridge_not_available_error">Το Gadgetbridge δεν έχει εγκατασταθεί</string>
     <string name="settings_worker_info">Πληροφορίες εργάτη</string>
     <string name="settings_send_data_gadgetbridge">Αποστολή δεδομένων στο Gadgetbridge</string>
-    <string name="aqi_PM25_full_label">Particulate matter less than 2.5 microns</string>
-    <string name="aqi_PM10_full_label">Particulate matter less than 10 microns</string>
+    <string name="aqi_PM25_full_label">Σωματιδιακή ύλη μικρότερη από 2,5 microns</string>
+    <string name="aqi_PM10_full_label">Σωματιδιακή ύλη μικρότερη από 10 microns</string>
     <string name="aqi_CO_full_label">Μονοξείδιο του άνθρακα</string>
     <string name="aqi_NO2_full_label">Διοξείδιο του Αζώτου</string>
     <string name="aqi_SO2_full_label">Διοξείδιο του Θείου</string>
@@ -325,7 +325,7 @@
     <string name="label_never">Ποτέ</string>
     <string name="worker_run_attempt">Προσπάθεια εκτέλεσης</string>
     <string name="worker_tags">Ετικέτες</string>
-    <string name="worker_next_schedule">Next schedule</string>
+    <string name="worker_next_schedule">Επόμενο πρόγραμμα</string>
     <string name="action_save_changes">Αποθήκευση αλλαγών</string>
     <string name="weather_alert_source">Πήγη προειδοποίησεων</string>
     <string name="location_edit">Επεξεργασία τοποθεσίας</string>
@@ -341,7 +341,7 @@
     <string name="confirm_delete_location">Διαγραφή τοποθεσίας</string>
     <string name="alert_delete_location_secondary">Θέλετε σίγουρα να διαγράψετε αυτή την τοποθεσία;</string>
     <string name="weather_alerts">Προειδοποιήσεις</string>
-    <string name="forecast_notifications">Forecast notifications</string>
+    <string name="forecast_notifications">Ειδοποιήσεις πρόγνωσης</string>
     <string name="dew_point_scale_dry_comfortable">Ξηρό και άνετο</string>
     <string name="dew_point_scale_comfortable">Άνετο</string>
     <string name="dew_point_scale_sticky">Κολλώδες</string>
@@ -419,7 +419,7 @@
     <string name="weather_sleet">Sleet</string>
     <string name="location_permission">Άδεια τοποθεσίας</string>
     <string name="location_permission_secondary">Allow location access to save places using your current position. Your location will only be shared with the sources you choose</string>
-    <string name="location_permission_background">Background location permission</string>
+    <string name="location_permission_background">Άδεια τοποθεσίας παρασκηνίου</string>
     <string name="location_permission_background_secondary">Allow background location access to keep your saved device location updated even when the app is closed or running in the background</string>
     <string name="weather_airquality_source">Πηγή ποιότητας αέρα</string>
     <string name="country_india">Ινδία</string>
