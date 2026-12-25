@@ -1,5 +1,6 @@
 package com.pranshulgg.weather_master_app.core.network.sources.weather.dwd
 
+import com.pranshulgg.weather_master_app.core.network.sources.weather.dwd.json.DwdAlertsJson
 import com.pranshulgg.weather_master_app.core.network.sources.weather.dwd.json.DwdCurrentWeatherJson
 import com.pranshulgg.weather_master_app.core.network.sources.weather.dwd.json.DwdWeatherForecastJson
 import com.pranshulgg.weather_master_app.core.network.sources.weather.metnorway.MetNorwayApi
@@ -28,6 +29,13 @@ interface DwdApi {
         @Query("date") date: String,
         @Query("last_date") lastDate: String
     ): Response<DwdWeatherForecastJson>
+
+    // Returns 404 for positions outside DWD's warning area (Germany)
+    @GET("alerts")
+    suspend fun fetchAlerts(
+        @Query("lat") latitude: Double,
+        @Query("lon") longitude: Double,
+    ): Response<DwdAlertsJson>
 
     companion object {
         const val BASE_URL = "https://api.brightsky.dev/"

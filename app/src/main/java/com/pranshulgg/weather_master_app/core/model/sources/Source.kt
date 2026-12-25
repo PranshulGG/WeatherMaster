@@ -43,7 +43,7 @@ enum class Source(
         fullName = "Bright Sky DWD",
         displayLink = "https://brightsky.dev",
         countryNameRes = R.string.country_germany,
-        capabilities = setOf(Capability.WEATHER)
+        capabilities = setOf(Capability.WEATHER, Capability.ALERTS)
     ),
     METEO_FRANCE(
         displayName = "Météo-France",
