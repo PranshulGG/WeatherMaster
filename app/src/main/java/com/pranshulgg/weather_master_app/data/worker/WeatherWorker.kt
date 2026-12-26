@@ -111,15 +111,6 @@ class WeatherWorker @AssistedInject constructor(
             }
 
             if (isAlertNotificationEnabled && alerts.isNotEmpty()) {
-                for (alert in alerts) {
-                    alertNotification.show(
-                        alert,
-                        AlertNotificationIdHelper.getNextId()
-                    )
-                }
-            }
-
-            if (isAlertNotificationEnabled && alerts.isNotEmpty()) {
                 val previousAlerts = PreferencesHelper.getStringList("PREVIOUS_ALERTS")
                     ?: emptyList()
 
