@@ -224,49 +224,53 @@ fun WeatherCondition.toLabel(context: Context): String {
 
 }
 
-// ------- MAP TO FROGGYY -------
-
+/**
+ * Froggy v2 integration by https://github.com/gietabhi10
+ * Google Weather illustrations from https://gitlab.com/bignutty/google-weather-icons/-/tree/main/froggie/v2/mobile/sm_l
+ */
 fun WeatherCondition.toFroggy(daily: WeatherDaily? = null, targetTimeMilli: Long): Int {
-
     val isDay = if (daily != null && daily.sunrise != null && daily.sunset != null) {
         targetTimeMilli in daily.sunrise..daily.sunset
     } else {
         true
     }
 
+    fun scene(day: Int, night: Int) = if (isDay) day else night
+
     return when (this) {
-        WeatherCondition.CLEAR_SKY -> if (isDay) R.drawable.froggy_clear_day else R.drawable.froggy_clear_night
+        WeatherCondition.CLEAR_SKY ->
+            scene(R.drawable.froggy_clear_day, R.drawable.froggy_clear_night)
+        WeatherCondition.MOSTLY_CLEAR ->
+            scene(R.drawable.froggy_mostly_clear_day, R.drawable.froggy_mostly_clear_night)
+        WeatherCondition.PARTLY_CLOUDY ->
+            scene(R.drawable.froggy_partly_cloudy_day, R.drawable.froggy_partly_cloudy_night)
+        WeatherCondition.OVERCAST ->
+            scene(R.drawable.froggy_overcast_day, R.drawable.froggy_overcast_night)
+        WeatherCondition.FOG_HAZE ->
+            scene(R.drawable.froggy_haze_day, R.drawable.froggy_haze_night)
 
-        WeatherCondition.OVERCAST -> R.drawable.froggy_overcast
+        WeatherCondition.LIGHT_RAIN ->
+            scene(R.drawable.froggy_light_rain_day, R.drawable.froggy_light_rain_night)
+        WeatherCondition.RAIN, WeatherCondition.HEAVY_RAIN ->
+            scene(R.drawable.froggy_rain_day, R.drawable.froggy_rain_night)
+        WeatherCondition.THUNDERSTORM ->
+            scene(R.drawable.froggy_thunder_day, R.drawable.froggy_thunder_night)
 
-        WeatherCondition.PARTLY_CLOUDY -> R.drawable.froggy_partly_cloudy
+        WeatherCondition.LIGHT_SNOW ->
+            scene(R.drawable.froggy_light_snow_day, R.drawable.froggy_light_snow_night)
+        WeatherCondition.SNOW, WeatherCondition.HEAVY_SNOW ->
+            scene(R.drawable.froggy_snow_day, R.drawable.froggy_snow_night)
+        WeatherCondition.MIXED_PRECIPITATION ->
+            scene(R.drawable.froggy_mixed_precip_day, R.drawable.froggy_mixed_precip_night)
+        // The v2 set only has a daytime hail and sleet scene.
+        WeatherCondition.SLEET, WeatherCondition.HAIL ->
+            scene(R.drawable.froggy_sleet_hail_day, R.drawable.froggy_mixed_precip_night)
 
-        WeatherCondition.HEAVY_RAIN, WeatherCondition.HAIL, WeatherCondition.SLEET -> R.drawable.froggy_rain
-        WeatherCondition.LIGHT_RAIN -> R.drawable.froggy_light_rain
-
-        WeatherCondition.LIGHT_SNOW -> R.drawable.froggy_snow
-        WeatherCondition.SNOW -> R.drawable.froggy_snow
-        WeatherCondition.HEAVY_SNOW -> R.drawable.froggy_snow
-
-
-        WeatherCondition.MOSTLY_CLEAR -> if (isDay) R.drawable.froggy_mostly_clear_day else R.drawable.froggy_mostly_clear_night
-
-
-        WeatherCondition.THUNDERSTORM -> R.drawable.froggy_thunder
-
-        WeatherCondition.VERY_HOT -> R.drawable.weather_not_available // WILL NEVER HAPPEN IN FROGGIES CASE
-        WeatherCondition.VERY_COLD -> R.drawable.weather_not_available // WILL NEVER HAPPEN IN FROGGIES CASE
-
-        WeatherCondition.FOG_HAZE -> R.drawable.froggy_haze
-
-        WeatherCondition.RAIN -> R.drawable.froggy_rain
-
-        WeatherCondition.MIXED_PRECIPITATION -> R.drawable.froggy_mixed_precip
-
-        WeatherCondition.NO_CONDITION_FOUND -> R.drawable.froggy_no_condition_found
+        WeatherCondition.VERY_HOT ->
+            scene(R.drawable.froggy_extreme_day, R.drawable.froggy_extreme_night)
+        WeatherCondition.VERY_COLD ->
+            scene(R.drawable.froggy_freezing_day, R.drawable.froggy_freezing_night)
 
         else -> R.drawable.froggy_no_condition_found
-
     }
-
 }
